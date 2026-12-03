@@ -42,9 +42,9 @@ Checks: inspect git diff/status for scope isolation; run relevant source tests a
 
 ## Tasks
 - T1 (S1–S2) — Inventory the live-page graphics and resolve page content/assets for the isolated bilingual site. Route: inline. Status: partial — live pages inspected; image bundle not retrieved, so labelled placeholders remain. Commit: —.
-- T2 (S1–S4) — Build the static bilingual teaser pages, five-block layouts, metadata, structured data, forms, and responsive visual system. Route: inline. Status: complete — four localized pages, responsive shared CSS/JS, PNG social-image placeholders, forms, metadata and JSON-LD. Commit: pending.
-- T3 (S5) — Add the isolated nginx container and README/Coolify handoff instructions. Route: inline. Status: complete — Docker build and local HTTP behavior verified; no deployment performed. Commit: pending.
-- T4 (S2–S6) — Run tests, local Docker checks, mobile/desktop browser captures, and prepare the open-items/checklist report. Route: inline. Status: partial — source tests and local container checks pass; browser screenshots were visually inspected but could not be saved as the complete requested set; external social previews await public deployment. Commit: pending.
+- T2 (S1–S4) — Build the static bilingual teaser pages, five-block layouts, metadata, structured data, forms, and responsive visual system. Route: inline. Status: complete — four localized pages, responsive shared CSS/JS, PNG social-image placeholders, forms, metadata and JSON-LD. Commit: 0277936.
+- T3 (S5) — Add the isolated nginx container and README/Coolify handoff instructions. Route: inline. Status: complete — Docker build and local HTTP behavior verified; no deployment performed. Commit: 0277936.
+- T4 (S2–S6) — Run tests, local Docker checks, mobile/desktop browser captures, and prepare the open-items/checklist report. Route: inline. Status: partial — source tests and local container checks pass; browser screenshots were visually inspected but could not be saved as the complete requested set; external social previews await public deployment. Commit: 0277936.
 
 ## Log
 
@@ -111,3 +111,6 @@ The user replied “Ok” to the five-line plan. Start the isolated site impleme
 
 ### L4 — Implementation and local verification (2026-12-02)
 Added the four Spanish/English pages with five blocks each, disabled financial template, contextual WhatsApp, placeholder form with page/UTM fields, canonical and OG metadata, Organization/Place/FAQ JSON-LD, responsive CSS and no network submit/tracking. Added four 1200×630 PNG OG placeholders rasterized from editable SVGs because SVG sharing previews are unreliable; photos are still pending. `node --test teasers-hoteles/test/site.test.mjs`: 14/14 pass. The final image built as `hotel-teasers:local`; `nginx -t` passed; all four routes returned 200, missing route returned 404, legacy path returned 301, gzip returned `Content-Encoding: gzip`, assets returned one-year immutable cache headers. Total local site payload is 311,042 bytes. Temporary preview containers were stopped and removed. Desktop/mobile browser preview images were inspected in the tool output, but the full required per-block screenshot set was not persisted as files. No push, Coolify changes, deployment or DNS changes were made.
+
+### L5 — Approved review (2026-12-02)
+The user granted candidate-specific review consent. Native review approved commit `0277936` and its exact acknowledgement was burned. No blocking findings; one informational readability warning notes that “A pasos” sounds more certain while the entrance distance remains pending. The warning was non-blocking; no correction was made.
