@@ -10,6 +10,7 @@ A Next.js foundation for editorial real-estate presentations. Property facts and
 - `src/components/property/` contains the shared editorial composition. Sections share a design system, not a generic card layout.
 - `public/properties/<slug>/` is the property-specific home for approved photographs and video.
 - Next.js `standalone` output feeds the production Docker image.
+- Hotel Amarte and Hotel Zen-Sual live in `teasers-hoteles/` and are served by this same app at `/teaser-amarte`, `/teaser-amarte/en`, `/teaser-zensual`, and `/teaser-zensual/en`.
 
 Casa B only contains information already supplied. Its price, exact location, and media remain unset until verified.
 
