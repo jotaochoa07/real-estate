@@ -6,6 +6,7 @@
  * 2. Register the page here and add any legacy 301s to legacyRedirects.
  * 3. Add src/app/<public-path>/route.ts calling serveHotelTeaser('<id>').
  * 4. Keep unknown paths for that prefix on the scoped 404 handler, not the app 404.
+ * 5. Add its id to LEAD_PROPERTIES in src/lib/leads.ts when the dossier form should store leads.
  * The root Dockerfile, port, and Coolify service stay as they are.
  */
 

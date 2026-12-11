@@ -2,17 +2,50 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
   const pageField = form.elements.namedItem('page');
   if (pageField) pageField.value = window.location.pathname;
 
+  const startedField = form.elements.namedItem('started_at');
+  if (startedField) startedField.value = String(Date.now());
+
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
     const field = form.elements.namedItem(key);
     if (field) field.value = new URLSearchParams(window.location.search).get(key) ?? '';
   }
 
-  const showValidatedState = () => {
-    if (!form.reportValidity()) return;
-    const status = form.querySelector('[data-form-status]');
-    if (status) status.textContent = form.dataset.confirmation ?? 'Formulario validado. Escríbenos por WhatsApp para compartir tu perfil de inversión.';
+  const statusOf = () => form.querySelector('[data-form-status]');
+
+  const showError = () => {
+    const status = statusOf();
+    if (!status) return;
+    status.classList.add('is-error');
+    status.textContent = form.dataset.error || 'No pudimos registrar tu solicitud. Usa el WhatsApp de esta página para continuar.';
+  };
+
+  const showSuccess = () => {
+    const status = statusOf();
+    if (!status) return;
+    status.classList.remove('is-error');
+    status.textContent = form.dataset.confirmation ?? 'Formulario validado. Escríbenos por WhatsApp para compartir tu perfil de inversión.';
+
+    const nameField = form.elements.namedItem('name');
+    const name = nameField && 'value' in nameField ? String(nameField.value).trim() : '';
+    const propertyName = form.dataset.propertyName || '';
+    const locale = form.dataset.locale === 'en' ? 'en' : 'es';
+    const whatsappBase = form.dataset.whatsapp || '';
+    if (whatsappBase) {
+      const text = locale === 'en'
+        ? `Hello, I am ${name}. I just requested the ${propertyName} dossier.`
+        : `Hola, soy ${name}. Acabo de solicitar el dossier de ${propertyName}.`;
+      const whatsapp = document.createElement('a');
+      whatsapp.href = `${whatsappBase}?text=${encodeURIComponent(text)}`;
+      whatsapp.className = 'text-link';
+      whatsapp.target = '_blank';
+      whatsapp.rel = 'noopener noreferrer';
+      whatsapp.textContent = form.dataset.whatsappLabel || (locale === 'en' ? 'Message on WhatsApp' : 'Escribir por WhatsApp');
+      status.append(document.createTextNode(' '));
+      status.append(whatsapp);
+    }
+
     const pdf = form.dataset.dossierPdf;
-    if (!pdf || !status) return;
+    if (!pdf) return;
     const link = document.createElement('a');
     link.href = pdf;
     link.className = 'text-link';
@@ -22,10 +55,51 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     status.append(link);
   };
 
-  form.querySelector('[data-form-submit]')?.addEventListener('click', showValidatedState);
+  const submitLead = async () => {
+    if (!form.reportValidity()) return;
+    const button = form.querySelector('[data-form-submit]');
+    if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+    button.disabled = true;
+    const status = statusOf();
+    if (status) {
+      status.classList.remove('is-error');
+      status.textContent = form.dataset.sending || 'Enviando solicitud...';
+    }
+
+    const payload = {};
+    for (const [key, value] of new FormData(form).entries()) {
+      if (typeof value === 'string') payload[key] = value;
+    }
+    const consent = form.elements.namedItem('consent');
+    payload.consent = consent instanceof HTMLInputElement && consent.checked === true;
+
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        showError();
+        button.disabled = false;
+        return;
+      }
+      showSuccess();
+    } catch {
+      showError();
+      button.disabled = false;
+    }
+  };
+
+  form.querySelector('[data-form-submit]')?.addEventListener('click', () => {
+    void submitLead();
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    showValidatedState();
+    void submitLead();
   });
 }
 
