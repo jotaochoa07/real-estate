@@ -9,15 +9,14 @@ teasers-hoteles/
 ├── Dockerfile
 ├── nginx.conf
 ├── site/
-│   ├── assets/          # Shared styles, small behavior script and 1200 × 630 OG SVGs
-│   ├── en/              # English pages
-│   ├── 404.html
-│   ├── teaser-amarte-suite-931286.html
-│   └── teaser-zensual-venta-897906.html
+│   ├── amarte/         # Amarte Spanish page and its en/ translation
+│   ├── zensual/        # Zen-Sual Spanish page and its en/ translation
+│   ├── assets/         # Shared styles/scripts and hotel-specific media
+│   └── 404.html
 └── test/                # Node built-in tests; no npm dependencies
 ```
 
-The current sales-page photos could not be bundled from GoHighLevel during this implementation. The pages therefore use clearly labelled aspect-ratio placeholders. Replace these slots with approved hotel images, optimize the hero images to WebP/AVIF, and update the social-preview artwork before publication. No stock imagery is included.
+The pages use optimized derivatives of the hotel photos and videos supplied for this project. The Zen-Sual scenario cards are conceptual illustrations; no stock hotel photos are presented as either property.
 
 ## Routes
 

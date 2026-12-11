@@ -10,3 +10,390 @@
 @media(max-width:800px){:root{--gutter:1.25rem}.site-header{padding-top:1rem}.site-nav{display:none}.hero{min-height:88svh;min-height:88dvh}.hero__content{padding-top:8rem;padding-bottom:5rem}.hero h1{max-width:11ch;font-size:clamp(3.1rem,13vw,5.2rem)}.hero__image-label{top:5.5rem;right:var(--gutter);bottom:auto;max-width:10rem;font-size:.53rem}.hero__index{bottom:1.5rem}.section-shell{padding-block:4.5rem}.section-heading,.property-grid,.location-layout,.dossier-layout{grid-template-columns:1fr;gap:1.6rem}.section-heading{margin-bottom:2rem}.section-heading h2,.story-copy h2{font-size:clamp(2.45rem,11vw,4rem)}.property-grid{gap:1.8rem}.property-grid .photo-placeholder{grid-row:1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{min-height:6.5rem}.location-layout{gap:2rem}.uses-grid{grid-template-columns:1fr}.use-card{min-height:0;padding:1.4rem}.use-card h3{margin:1rem 0 .6rem}.mid-cta{align-items:flex-start;flex-direction:column;padding:1.25rem}.dossier-intro{position:static}.closing__inner{align-items:flex-start;flex-direction:column}.closing h2{max-width:15ch}.site-footer{flex-direction:column}.whatsapp-float{position:fixed;z-index:20;right:1rem;bottom:1rem;display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:#1f6b46;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.28);text-decoration:none}.whatsapp-float svg{width:1.5rem;height:1.5rem}.whatsapp-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 @media(max-width:480px){.header-actions{gap:.65rem}.wordmark{font-size:.58rem}.language-switch{padding:.35rem .6rem;font-size:.65rem}.hero__actions .button{width:100%}.facts{gap:0 .75rem}.fact dd{font-size:1.18rem}.form-grid{grid-template-columns:1fr}.field--wide,.form-consent{grid-column:auto}.lead-form{padding:1.1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Hotel Amarte: Caliza & Terracota editorial direction. Keep all tokens and
+   overrides inside this page marker so Zen-Sual retains its approved system. */
+body.hotel-amarte{
+  --ink:#292822;
+  --deep:#292822;
+  --paper:#FAFAF8;
+  --white:#FFFFFF;
+  --gold:#A85F45;
+  --gold-soft:#A85F45;
+  --muted:#625D55;
+  --warm-gray:#777168;
+  --line:#D8D6D0;
+  --stone:#D8D6D0;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+body.hotel-amarte a:focus-visible,
+body.hotel-amarte button:focus-visible,
+body.hotel-amarte input:focus-visible,
+body.hotel-amarte select:focus-visible{outline-color:var(--gold)}
+body.hotel-amarte .site-header{color:var(--ink)}
+body.hotel-amarte .wordmark span{color:var(--muted)}
+body.hotel-amarte .site-nav a:hover,
+body.hotel-amarte .language-switch:hover{color:var(--gold)}
+body.hotel-amarte .language-switch{border-color:var(--stone);border-radius:0}
+body.hotel-amarte .hero{
+  position:relative;
+  display:block;
+  min-height:180svh;
+  padding:0;
+  overflow:visible;
+  background:var(--paper);
+  color:var(--ink);
+}
+body.hotel-amarte .hero__stage{
+  position:sticky;
+  top:0;
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(320px,1.08fr);
+  align-items:center;
+  gap:clamp(2rem,5vw,5.5rem);
+  height:100svh;
+  min-height:620px;
+  padding:8rem var(--gutter) 5rem;
+  background:var(--paper);
+  color:var(--ink);
+  overflow:hidden;
+}
+body.hotel-amarte .hero__image{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:auto;
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+  background:var(--white);
+  border:0;
+  clip-path:inset(0 11% 0 57%);
+  transition:none;
+}
+body.hotel-amarte .hero__image::before{inset:0;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at center,transparent 56%,rgba(25,24,22,.58) 100%);transform:none}
+body.hotel-amarte .hero__image::after{inset:0;border:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(25,24,22,.52) 100%),linear-gradient(var(--gold),var(--gold)),linear-gradient(90deg,var(--gold),var(--gold));background-size:cover,1px 32%,28% 1px;background-position:center,37% 51%,37% 67%;background-repeat:no-repeat;transform:none}
+body.hotel-amarte .hero__image-label{
+  top:auto;
+  right:1rem;
+  bottom:24%;
+  max-width:12rem;
+  padding:.7rem .85rem;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:.62rem;
+  letter-spacing:.08em;
+  text-align:left;
+}
+body.hotel-amarte .hero__veil{display:none}
+body.hotel-amarte .hero__content{position:relative;z-index:1;grid-column:1;grid-row:1;width:100%;max-width:42rem;padding:0;opacity:1;transform:none}
+body.hotel-amarte .eyebrow{color:#91503B;font-size:.68rem;letter-spacing:.1em}
+body.hotel-amarte .eyebrow::before{display:inline-block;width:.42rem;height:.42rem;margin:0 .65rem .08rem 0;border-radius:50%;background:var(--gold);content:""}
+body.hotel-amarte .hero h1{max-width:9ch;font-size:clamp(3.65rem,7vw,7rem);line-height:1.02;letter-spacing:-.055em}
+body.hotel-amarte .hero__lead{max-width:36rem;color:#4C4942;font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.65}
+body.hotel-amarte .hero__meta{color:var(--muted)}
+body.hotel-amarte .hero__actions{gap:.65rem;margin-top:1.7rem}
+body.hotel-amarte .button{border-color:var(--gold);background:#9C523C;color:var(--white);font-size:.68rem;letter-spacing:.09em;transition:background .18s,color .18s,transform .18s}
+body.hotel-amarte .button:hover{background:#874A36;color:var(--white);transform:translateY(-2px)}
+body.hotel-amarte .button--ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
+body.hotel-amarte .button--ghost:hover{background:var(--ink);color:var(--white)}
+body.hotel-amarte .hero__index{z-index:2;right:var(--gutter);bottom:1.8rem;color:var(--muted);letter-spacing:.1em}
+body.hotel-amarte.has-scroll-expansion .hero__image{clip-path:inset(var(--hero-top,23%) var(--hero-side,4%) var(--hero-top,23%) var(--hero-left,51%))}
+body.hotel-amarte.has-scroll-expansion .hero__content{opacity:var(--hero-copy-opacity,1);transform:translateY(var(--hero-copy-y,0px))}
+body.hotel-amarte.has-scroll-expansion .hero__image-label{opacity:var(--hero-label-opacity,1)}
+body.hotel-amarte .hero__content,
+body.hotel-amarte .hero__image-label{transition:none}
+body.hotel-amarte .section-shell{padding-block:clamp(5rem,8vw,7.5rem)}
+body.hotel-amarte .section-kicker{color:var(--muted);font-weight:600;letter-spacing:.1em}
+body.hotel-amarte .section-kicker::before{background:var(--gold)}
+body.hotel-amarte .section-heading{gap:clamp(1.5rem,4vw,4rem);margin-bottom:2.6rem}
+body.hotel-amarte .section-heading h2,
+body.hotel-amarte .story-copy h2,
+body.hotel-amarte .closing h2{font-size:clamp(2.6rem,5.7vw,5.2rem);line-height:1.08;letter-spacing:-.045em}
+body.hotel-amarte .section-heading__note{color:var(--muted);line-height:1.6}
+body.hotel-amarte .property-section{background:var(--white)}
+body.hotel-amarte .property-grid{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:clamp(2rem,5vw,5.5rem)}
+body.hotel-amarte .facts{column-gap:1.8rem;border-color:var(--stone)}
+body.hotel-amarte .fact{min-height:7.2rem;padding:1rem 0 1.15rem;border-color:var(--stone)}
+body.hotel-amarte .fact dt{color:var(--muted);font-size:.66rem;letter-spacing:.06em;text-transform:none}
+body.hotel-amarte .fact dd{font-family:var(--sans);font-size:clamp(1.25rem,2.2vw,1.8rem);font-weight:500;letter-spacing:-.03em}
+body.hotel-amarte .fact small{color:var(--muted)}
+body.hotel-amarte .photo-placeholder{background:var(--paper);color:var(--ink);border:1px solid var(--stone)}
+body.hotel-amarte .photo-placeholder::before{inset:9%;border:1px solid rgba(41,40,34,.28);clip-path:polygon(0 0,100% 0,100% 78%,74% 78%,74% 100%,0 100%)}
+body.hotel-amarte .photo-placeholder::after{inset:19% 22% 18% 39%;border:0;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:skewY(-7deg)}
+body.hotel-amarte .photo-placeholder__copy{padding:1rem;background:rgba(255,255,255,.94)}
+body.hotel-amarte .photo-placeholder__copy strong{font-size:1.55rem}
+body.hotel-amarte .photo-placeholder__copy span,
+body.hotel-amarte .photo-placeholder__copy small{color:var(--muted);font-size:.62rem;letter-spacing:.08em}
+body.hotel-amarte .photo-placeholder--real{display:block;padding:0;background:#E7E5E1;color:var(--white)}
+body.hotel-amarte .photo-placeholder--real::before,
+body.hotel-amarte .photo-placeholder--real::after{display:none}
+body.hotel-amarte .photo-placeholder--real>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.hotel-amarte .photo-placeholder--real .photo-placeholder__copy{position:absolute;inset:auto 0 0;z-index:2;padding:2.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(25,24,22,.72));color:#fff;text-align:left}
+body.hotel-amarte .photo-placeholder--real .photo-placeholder__copy strong{font-size:1.15rem}
+body.hotel-amarte .photo-placeholder--real .photo-placeholder__copy span,
+body.hotel-amarte .photo-placeholder--real .photo-placeholder__copy small{color:rgba(255,255,255,.82)}
+body.hotel-amarte .verified-note{color:var(--muted)}
+body.hotel-amarte .location-section{background:var(--deep);color:var(--white)}
+body.hotel-amarte .location-section .section-kicker{color:#D5CFC3}
+body.hotel-amarte .location-section .section-heading__note{color:#D5CFC3}
+body.hotel-amarte .location-layout{grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);gap:clamp(2rem,5vw,5rem)}
+body.hotel-amarte .map-card{padding:clamp(.75rem,2vw,1.35rem);border-color:rgba(190,181,166,.5);background:#34332D}
+body.hotel-amarte .map-art rect{fill:#34332D}
+body.hotel-amarte .map-art path{stroke:#BEB5A6}
+body.hotel-amarte .map-art path:nth-of-type(2){stroke:#A85F45}
+body.hotel-amarte .map-art path:nth-of-type(3){stroke:#FAFAF8}
+body.hotel-amarte .map-art circle:first-of-type{fill:#A85F45}
+body.hotel-amarte .map-art circle:nth-of-type(2){fill:#FFFFFF}
+body.hotel-amarte .map-art circle:nth-of-type(3){stroke:#A85F45}
+body.hotel-amarte .map-art text{fill:#FFFFFF}
+body.hotel-amarte .map-art text:nth-last-of-type(1),
+body.hotel-amarte .map-art text:nth-last-of-type(2){fill:#D5CFC3}
+body.hotel-amarte .map-caption{color:#D5CFC3;font-size:.65rem;letter-spacing:.06em;text-transform:none}
+body.hotel-amarte .location-fact{position:relative;padding:0 0 1.3rem 1.1rem;border-color:rgba(190,181,166,.38)}
+body.hotel-amarte .location-fact::before{position:absolute;top:.55rem;left:0;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold);content:""}
+body.hotel-amarte .location-fact strong{color:var(--white);font-size:1.5rem}
+body.hotel-amarte .location-fact p{color:#E0DCD3;line-height:1.6}
+body.hotel-amarte .text-link{color:#FFFFFF;text-decoration-color:var(--gold);text-underline-offset:3px}
+body.hotel-amarte .nearby-list li{border-color:rgba(190,181,166,.52);color:#E0DCD3}
+body.hotel-amarte .uses-section{background:var(--paper)}
+body.hotel-amarte .uses-grid{align-items:start;gap:clamp(.8rem,2vw,1.6rem)}
+body.hotel-amarte .use-card{min-height:340px;padding:1.35rem 1.25rem 1.5rem;border:0;border-top:1px solid var(--stone);background:transparent}
+body.hotel-amarte .use-card:nth-child(2){margin-top:2.2rem;background:var(--white)}
+body.hotel-amarte .use-card__number{color:#91503B;font-family:var(--serif);font-size:1rem;font-weight:400;letter-spacing:.04em}
+body.hotel-amarte .use-card h3{margin:2.3rem 0 .8rem;font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.2}
+body.hotel-amarte .use-card p{color:#4C4942;line-height:1.6}
+body.hotel-amarte .planning-note{margin-top:1.3rem;padding-left:.75rem;border-left:2px solid var(--gold);color:var(--muted);font-size:.72rem;font-style:normal}
+body.hotel-amarte .delivery-status{border-color:var(--stone);color:#4C4942;letter-spacing:0}
+body.hotel-amarte .mid-cta{margin-top:2.6rem;padding:1.6rem 1.8rem;background:var(--deep);color:var(--white)}
+body.hotel-amarte .mid-cta p{font-size:1.45rem;line-height:1.25}
+body.hotel-amarte .dossier-section{background:var(--white)}
+body.hotel-amarte .dossier-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem)}
+body.hotel-amarte .dossier-intro{position:static}
+body.hotel-amarte .dossier-intro h2{max-width:10ch;font-family:var(--serif);font-size:clamp(2.7rem,5vw,4.5rem);font-weight:400;line-height:1.08;letter-spacing:-.045em}
+body.hotel-amarte .dossier-intro p:not(.section-kicker){color:#4C4942;line-height:1.65}
+body.hotel-amarte .faq{border-color:var(--stone)}
+body.hotel-amarte .faq details{border-color:var(--stone)}
+body.hotel-amarte .faq summary{line-height:1.4}
+body.hotel-amarte .faq summary::after{color:var(--gold)}
+body.hotel-amarte .faq details p{color:#4C4942;line-height:1.6}
+body.hotel-amarte .lead-form{min-height:100%;padding:clamp(1.3rem,3vw,2.2rem);border-color:var(--stone);background:var(--paper)}
+body.hotel-amarte .lead-form h3{font-size:2.25rem;line-height:1.2}
+body.hotel-amarte .form-note,
+body.hotel-amarte .form-privacy{color:var(--muted);line-height:1.5}
+body.hotel-amarte .field label{color:#4C4942;letter-spacing:0}
+body.hotel-amarte .field input,
+body.hotel-amarte .field select{min-height:3rem;border-color:var(--stone);background:var(--white)}
+body.hotel-amarte .field input:focus-visible,
+body.hotel-amarte .field select:focus-visible{outline-color:var(--gold)}
+body.hotel-amarte .form-consent{color:#4C4942;line-height:1.5}
+body.hotel-amarte .form-consent input{accent-color:var(--gold)}
+body.hotel-amarte .lead-form .button{width:100%;margin-top:1.25rem;background:var(--deep);border-color:var(--deep);color:var(--white)}
+body.hotel-amarte .lead-form .button:hover{background:#45443C}
+body.hotel-amarte .form-status{color:#3D5145;line-height:1.5}
+body.hotel-amarte .closing{padding:clamp(4rem,7vw,6.5rem) var(--gutter);background:var(--deep);color:var(--white)}
+body.hotel-amarte .closing__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.72fr) auto;align-items:center;gap:clamp(1.5rem,4vw,4rem)}
+body.hotel-amarte .closing h2{max-width:9ch;font-size:clamp(2.6rem,5vw,4.5rem)}
+body.hotel-amarte .closing p:not(.eyebrow){max-width:29rem;color:#E0DCD3;line-height:1.6}
+body.hotel-amarte .closing .eyebrow{color:#E0DCD3}
+body.hotel-amarte .closing__visual{width:100%;min-width:0;aspect-ratio:4/3}
+body.hotel-amarte .closing__visual .photo-placeholder__copy{padding:.6rem}
+body.hotel-amarte .closing__visual .photo-placeholder__copy strong{font-size:1.1rem}
+body.hotel-amarte .related-link{color:#FFFFFF;text-underline-offset:4px}
+body.hotel-amarte .site-footer{background:#1F1F1B;color:#D5CFC3}
+body.hotel-amarte .whatsapp-float{background:#292822;border-color:var(--gold);color:var(--white);box-shadow:0 3px 12px rgba(0,0,0,.16)}
+@media(max-width:900px){
+  body.hotel-amarte{--gutter:clamp(1.25rem,4vw,2.5rem)}
+  body.hotel-amarte .site-nav{gap:.85rem}
+  body.hotel-amarte .site-nav a{font-size:.66rem}
+  body.hotel-amarte .hero__stage{grid-template-columns:minmax(0,.95fr) minmax(280px,1.05fr);gap:1.5rem;padding-top:7rem}
+  body.hotel-amarte .hero h1{font-size:clamp(3.4rem,7.3vw,5.8rem)}
+  body.hotel-amarte .hero__actions{align-items:flex-start;flex-direction:column}
+  body.hotel-amarte .hero__actions .button{width:auto}
+  body.hotel-amarte .property-grid{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:2rem}
+  body.hotel-amarte .location-layout{grid-template-columns:1fr .85fr;gap:1.8rem}
+  body.hotel-amarte .dossier-layout{grid-template-columns:.85fr 1.15fr;gap:2rem}
+  body.hotel-amarte .closing__inner{grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);}
+  body.hotel-amarte .closing__inner>.button{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:800px){
+  body.hotel-amarte .hero{min-height:180svh}
+  body.hotel-amarte .hero__stage{grid-template-columns:1fr;gap:1.8rem;min-height:620px;padding:8rem var(--gutter) 4.5rem}
+  body.hotel-amarte .hero__content{grid-column:1;grid-row:1;max-width:40rem}
+  body.hotel-amarte .hero__image{grid-column:1;grid-row:2}
+  body.hotel-amarte .hero__index{bottom:1.25rem}
+  body.hotel-amarte .hero h1{max-width:11ch;font-size:clamp(3.4rem,12vw,5rem)}
+  body.hotel-amarte .hero__actions{flex-direction:row;flex-wrap:wrap}
+  body.hotel-amarte .section-shell{padding-block:4.5rem}
+  body.hotel-amarte .section-heading,
+  body.hotel-amarte .property-grid,
+  body.hotel-amarte .location-layout,
+  body.hotel-amarte .dossier-layout{grid-template-columns:1fr;gap:1.6rem}
+  body.hotel-amarte .property-grid .photo-placeholder{grid-row:1}
+  body.hotel-amarte .location-layout{gap:2rem}
+  body.hotel-amarte .uses-grid{grid-template-columns:1fr;gap:0}
+  body.hotel-amarte .use-card{min-height:0;padding:1.35rem 1rem 1.7rem}
+  body.hotel-amarte .use-card:nth-child(2){margin:0}
+  body.hotel-amarte .use-card h3{margin:1.2rem 0 .65rem}
+  body.hotel-amarte .dossier-intro h2{max-width:13ch}
+  body.hotel-amarte .closing__inner{grid-template-columns:1fr;align-items:start}
+  body.hotel-amarte .closing__visual{max-width:34rem}
+  body.hotel-amarte .closing__inner>.button{grid-column:auto}
+}
+@media(max-width:480px){
+  body.hotel-amarte .hero__stage{height:100svh;min-height:620px;padding:6.5rem var(--gutter) 4rem}
+  body.hotel-amarte .hero__image{clip-path:inset(18% 0 0 0)}
+  body.hotel-amarte .hero__image-label{right:.5rem;bottom:5%;max-width:10rem}
+  body.hotel-amarte.has-scroll-expansion .hero__image{clip-path:inset(var(--hero-top,57%) var(--hero-side,0%) var(--hero-bottom,10%) var(--hero-left,0%))}
+  body.hotel-amarte .hero__actions .button{width:100%}
+  body.hotel-amarte .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem}
+  body.hotel-amarte .fact{min-height:6.6rem}
+  body.hotel-amarte .fact dd{font-size:1.22rem}
+  body.hotel-amarte .lead-form{padding:1.15rem}
+  body.hotel-amarte .closing__visual{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  body.hotel-amarte .button{transition:none}
+  body.hotel-amarte .hero{min-height:0}
+  body.hotel-amarte .hero__stage{position:relative;top:auto;height:auto;min-height:0;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);padding:8rem var(--gutter) 5rem;overflow:visible}
+  body.hotel-amarte .hero__image,
+  body.hotel-amarte.has-scroll-expansion .hero__image{position:relative;inset:auto;grid-column:2;grid-row:1;width:100%;aspect-ratio:16/9;clip-path:none;border:1px solid var(--stone)}
+  body.hotel-amarte .hero__content{grid-column:1;grid-row:1;opacity:1;transform:none}
+  body.hotel-amarte .hero__index{position:absolute}
+}
+@media(max-width:800px) and (prefers-reduced-motion:reduce){
+  body.hotel-amarte .hero__stage{grid-template-columns:1fr;padding:8rem var(--gutter) 4.5rem}
+  body.hotel-amarte .hero__image,
+  body.hotel-amarte.has-scroll-expansion .hero__image{grid-column:1;grid-row:2}
+}
+
+/* Supplied Amarte footage stays portrait and contained as the single expanding media frame. */
+body.hotel-amarte .hero__image{background:#292822}
+body.hotel-amarte .hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:var(--hero-video-position,84%) center;background:#292822}
+body.hotel-amarte .hero__media-switch{position:absolute;z-index:4;right:var(--gutter);bottom:5.3rem;display:flex;gap:.3rem;padding:.3rem;border:1px solid rgba(41,40,34,.26);background:rgba(255,255,255,.96)}
+body.hotel-amarte .hero__media-switch button{min-height:2.5rem;padding:.55rem .9rem;border:1px solid transparent;background:transparent;color:var(--ink);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+body.hotel-amarte .hero__media-switch button[aria-pressed="true"]{background:var(--gold);color:#fff}
+body.hotel-amarte .hero__media-switch button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+body.hotel-amarte .hero__video[poster]{background-color:#292822}
+body.hotel-zensual .hero__image{background:#17211a}
+body.hotel-zensual .hero__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center}
+body.hotel-zensual .photo-placeholder--real{display:block;padding:0;background:#17211a;color:#fbfaf6}
+body.hotel-zensual .photo-placeholder--real::before,
+body.hotel-zensual .photo-placeholder--real::after{display:none}
+body.hotel-zensual .photo-placeholder--real>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.hotel-zensual .photo-placeholder--real .photo-placeholder__copy{position:absolute;inset:auto 0 0;z-index:2;padding:2.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(17,25,20,.82));color:#fff;text-align:left}
+body.hotel-zensual .use-card__photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0 0 1.1rem}
+@media(max-width:800px){
+  body.hotel-zensual .hero__photo{object-fit:cover;object-position:center 44%}
+  body.hotel-amarte .hero__image{top:0;right:auto;bottom:auto;left:0;width:100%;height:100svh}
+  body.hotel-amarte .hero__video{object-fit:cover;object-position:center 50%}
+  body.hotel-amarte .hero__media-switch{top:5.3rem;right:var(--gutter);bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  body.hotel-amarte .hero__video{animation:none;transition:none}
+  body.hotel-amarte .hero__video{object-position:center}
+  body.hotel-amarte .hero__media-switch button{transition:none}
+}
+
+body.hotel-amarte .property-grid{grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:clamp(2rem,4.5vw,4.5rem)}
+body.hotel-amarte .property-feature-photo{position:relative;aspect-ratio:3/4;overflow:hidden;align-self:start;border:1px solid var(--stone);background:#E7E5E1}
+body.hotel-amarte .property-feature-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+body.hotel-amarte .property-feature-photo .photo-placeholder__copy{position:absolute;inset:auto 0 0;z-index:2;padding:2.8rem 1.25rem 1rem;background:linear-gradient(transparent,rgba(25,24,22,.76));color:#fff;text-align:left}
+body.hotel-amarte .property-feature-photo .photo-placeholder__copy strong{font-size:1.6rem}
+body.hotel-amarte .gallery-section{padding:clamp(4rem,8vw,7rem) var(--gutter);border-top:1px solid var(--stone);background:var(--white);color:var(--ink)}
+body.hotel-amarte .gallery-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.85rem,1.8vw,1.5rem)}
+body.hotel-amarte .gallery-card{grid-column:span 2;overflow:hidden;margin:0;background:#F5F4F1}
+body.hotel-amarte .gallery-card--wide{grid-column:span 4}
+body.hotel-amarte .gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+body.hotel-amarte .gallery-card--wide img{aspect-ratio:16/9}
+body.hotel-amarte .gallery-card:hover img{transform:scale(1.025)}
+body.hotel-amarte .gallery-card figcaption{display:flex;align-items:baseline;gap:.8rem;padding:.85rem 1rem 1rem;border-bottom:1px solid var(--stone)}
+body.hotel-amarte .gallery-card figcaption span{color:#91503B;font-family:var(--serif);font-size:.78rem}
+body.hotel-amarte .gallery-card figcaption strong{font-family:var(--serif);font-size:1.12rem;font-weight:400}
+@media(max-width:800px){
+  body.hotel-amarte .property-grid{grid-template-columns:1fr;gap:1.8rem}
+  body.hotel-amarte .property-feature-photo{grid-row:1;aspect-ratio:3/4}
+  body.hotel-amarte .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  body.hotel-amarte .gallery-card,body.hotel-amarte .gallery-card--wide{grid-column:span 1}
+  body.hotel-amarte .gallery-card--wide{grid-column:span 2}
+}
+@media(max-width:480px){
+  body.hotel-amarte .property-feature-photo{aspect-ratio:3/4}
+  body.hotel-amarte .gallery-section{padding-block:4rem}
+  body.hotel-amarte .gallery-card figcaption{gap:.5rem;padding:.7rem .6rem .8rem}
+  body.hotel-amarte .gallery-card figcaption strong{font-size:1rem}
+}
+
+body.hotel-zensual .terrace-feature{padding:clamp(3.75rem,8vw,7rem) var(--gutter);background:#e7e1d4;color:var(--ink)}
+body.hotel-zensual .terrace-feature__inner{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;gap:clamp(2rem,6vw,6rem);width:min(var(--content),100%);margin-inline:auto}
+body.hotel-zensual .terrace-feature__copy h2{max-width:10ch;margin:0;font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.6rem);font-weight:400;letter-spacing:-.04em;line-height:1.02}
+body.hotel-zensual .terrace-feature__copy>p:last-child{max-width:29rem;margin:1rem 0 0;color:#596057;font-size:.9rem}
+body.hotel-zensual .terrace-feature__media{margin:0;background:var(--deep);color:var(--white)}
+body.hotel-zensual .terrace-feature__media img,body.hotel-zensual .terrace-feature__media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+body.hotel-zensual .terrace-feature__media figcaption{padding:.8rem 1rem;color:rgba(251,250,246,.72);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+body.hotel-zensual .zen-gallery{background:var(--deep);color:var(--white)}
+body.hotel-zensual .zen-gallery .section-kicker{color:rgba(251,250,246,.62)}
+body.hotel-zensual .zen-gallery .section-heading__note{color:rgba(251,250,246,.67)}
+body.hotel-zensual .zen-gallery .gallery-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(4rem,auto);gap:1rem;align-items:stretch}
+body.hotel-zensual .zen-gallery .gallery-card{display:flex;flex-direction:column;grid-column:span 2;overflow:hidden;margin:0;background:#17211a}
+body.hotel-zensual .zen-gallery .gallery-card--portrait{grid-row:span 2}
+body.hotel-zensual .zen-gallery .gallery-card img{display:block;width:100%;height:auto;transition:transform .5s ease}
+body.hotel-zensual .zen-gallery .gallery-card--landscape img{aspect-ratio:3/2;object-fit:cover}
+body.hotel-zensual .zen-gallery .gallery-card--portrait img{aspect-ratio:574/1020;object-fit:contain;background:#111914}
+body.hotel-zensual .zen-gallery .gallery-card:hover img{transform:scale(1.025)}
+body.hotel-zensual .zen-gallery .gallery-card figcaption{display:flex;align-items:baseline;gap:.7rem;padding:.85rem 1rem 1rem;border-bottom:1px solid rgba(251,250,246,.16)}
+body.hotel-zensual .zen-gallery .gallery-card figcaption span{color:var(--gold-soft);font-family:var(--serif);font-size:.8rem}
+body.hotel-zensual .zen-gallery .gallery-card figcaption strong{font-family:var(--serif);font-size:1.1rem;font-weight:400}
+@media(max-width:800px){
+  body.hotel-zensual .hero__photo{object-fit:contain;object-position:center 40%}
+  body.hotel-zensual .terrace-feature__inner{grid-template-columns:1fr;gap:1.5rem}
+  body.hotel-zensual .terrace-feature__copy h2{max-width:13ch;font-size:clamp(2.4rem,10vw,3.8rem)}
+  body.hotel-zensual .zen-gallery .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  body.hotel-zensual .zen-gallery .gallery-card{grid-column:span 1}
+}
+@media(max-width:480px){
+  body.hotel-zensual .terrace-feature{padding-block:3.75rem}
+  body.hotel-zensual .zen-gallery{padding-block:4rem}
+  body.hotel-zensual .zen-gallery .gallery-grid{gap:.6rem}
+  body.hotel-zensual .zen-gallery .gallery-card figcaption{gap:.45rem;padding:.7rem .55rem .8rem}
+  body.hotel-zensual .zen-gallery .gallery-card figcaption strong{font-size:.94rem}
+}
+
+body.hotel-zensual .property-grid .photo-placeholder--real{aspect-ratio:574/1020}
+body.hotel-zensual .property-grid .photo-placeholder--real>img{object-fit:cover;object-position:center}
+body.hotel-zensual .video-tour{padding:clamp(3.75rem,8vw,7rem) var(--gutter);background:var(--white);color:var(--ink)}
+body.hotel-zensual .video-tour__inner{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);align-items:center;gap:clamp(2rem,6vw,6rem);width:min(var(--content),100%);margin-inline:auto}
+body.hotel-zensual .video-tour__copy h2{max-width:11ch;margin:0;font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;letter-spacing:-.04em;line-height:1.03}
+body.hotel-zensual .video-tour__copy>p:last-child{max-width:28rem;margin:1rem 0 0;color:var(--muted);font-size:.9rem}
+body.hotel-zensual .video-tour__frame{position:relative;overflow:hidden;background:#080a09;aspect-ratio:16/9}
+body.hotel-zensual .video-tour__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.hotel-zensual .zen-gallery .gallery-card--portrait img{aspect-ratio:574/1020;object-fit:contain;background:#111914}
+@media(max-width:800px){
+  body.hotel-zensual .video-tour__inner{grid-template-columns:1fr;gap:1.5rem}
+  body.hotel-zensual .video-tour__copy h2{max-width:13ch;font-size:clamp(2.4rem,10vw,3.8rem)}
+  body.hotel-zensual .property-grid .photo-placeholder--real{aspect-ratio:574/1020}
+}
+
+@media(max-width:800px){
+  body.hotel-amarte .hero{display:block;min-height:0;overflow:visible}
+  body.hotel-amarte .hero__stage{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:1.5rem;height:auto;min-height:0;padding:7rem var(--gutter) 2.5rem;overflow:visible}
+  body.hotel-amarte .hero__content{grid-column:1;grid-row:2;max-width:42rem;opacity:1;transform:none}
+  body.hotel-amarte .hero__image,
+  body.hotel-amarte.has-scroll-expansion .hero__image{position:relative;inset:auto;grid-column:1;grid-row:1;width:min(100%,20rem);height:auto;min-height:0;aspect-ratio:9/16;justify-self:center;clip-path:none;border:1px solid var(--stone);background:#292822}
+  body.hotel-amarte .hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#292822}
+  body.hotel-amarte.has-scroll-expansion .hero__content{opacity:1;transform:none}
+  body.hotel-amarte .hero__index{position:relative;grid-column:1;grid-row:3;right:auto;bottom:auto;justify-self:end;margin:0}
+}
+/* Investor figures */
+.financial-card{margin-top:2rem;padding:clamp(1.15rem,2.7vw,2rem);background:var(--deep);color:var(--white)}.financial-card>.section-kicker{margin:0 0 1.1rem;color:var(--gold-soft)}.financial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.financial-item{display:grid;align-content:start;gap:.45rem;min-width:0;padding:1.2rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}.financial-item span{font-size:.72rem;line-height:1.4;color:rgba(255,255,255,.74)}.financial-item strong{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);font-weight:400;line-height:1.08;overflow-wrap:anywhere}.financial-item small{font-size:.7rem;color:rgba(255,255,255,.68)}.financial-note{margin:1rem 0 0;font-size:.68rem;line-height:1.5;color:rgba(255,255,255,.68)}
+@media(max-width:540px){.financial-grid{grid-template-columns:1fr}.financial-item{padding:1rem}}
+/* Zen-Sual keeps the facade legible while preserving contrast behind hero copy. */
+body.hotel-zensual .hero__veil{background:linear-gradient(90deg,rgba(12,18,14,.58),rgba(12,18,14,.28) 46%,rgba(12,18,14,.02)),linear-gradient(0deg,rgba(12,18,14,.32),transparent 55%)}
+.video-tour__link{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.video-tour__link:hover{color:#705b35}
+.use-card__photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-top:.8rem;background:#18231c}
+.use-card__caption{margin:.55rem 0 -1.2rem!important;color:#8a7652!important;font-size:.57rem!important;font-weight:700;letter-spacing:.14em;line-height:1.2!important;text-transform:uppercase}
+@media(max-width:800px){.video-tour__link{margin-top:.75rem}.use-card__photo{aspect-ratio:4/3}}
