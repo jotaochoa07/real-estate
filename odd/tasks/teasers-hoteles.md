@@ -85,8 +85,8 @@ Checks: test expected source and accessibility behavior before editing; verify v
 ### S19 — Separate the final Amarte and Zen-Sual versions by hotel
 Authorized scope: Move the approved bilingual HTML pages into `site/amarte/` and `site/zensual/`; keep shared CSS/JS/media at existing paths. Preserve public routes and page behavior; leave other repository content untouched. Save to a new `codex/` branch only; no merge, deployment, Coolify, or DNS.
 User's exact instruction: “Queda un 26% de créditos. Alcanzará para hacer el despliegue en Coolify? Primero deja las versiones guardadas en github. [https://github.com/jotaochoa07/real-estate](https://github.com/jotaochoa07/real-estate) Separadas cada una en su propia carpeta.”
-Acceptance: Hotel page versions are separately grouped; public ES/EN routes and Docker remain correct; Node/Docker checks pass; isolated branch is pushed only with an authorized credential/session. No merge, deployment, Coolify, or DNS.
-Checks: test per-hotel source folders, map existing Nginx routes, update README, run Node/Docker HTTP checks and diff check, inspect staged scope, then push/verify only after authorized credential selection. Do not stage unrelated work.
+Acceptance: Separate hotel pages; public ES/EN routes and Docker pass; push only this isolated branch. No merge, Coolify or DNS.
+Checks: Node suite, Docker build/routes, diff check, isolated staging, and remote branch verification.
 
 ### S3 — Lead form and WhatsApp
 Authorized scope: Build a Spanish-language first-party form with all brief fields, active client-side validation, hidden page + UTM values, and a non-connected placeholder submission that preserves entered data on screen. Add contextual WhatsApp links for each hotel and a mobile-fixed WhatsApp action. Never use GHL.
@@ -132,12 +132,15 @@ Checks: inspect git diff/status for scope isolation; run relevant source tests a
 - T16 (S2, S15) — Review both hotel pages on mobile and correct responsive media issues. Route: inline. Status: complete — videos and images checked at phone widths without horizontal overflow; requested screenshot set remains open. Commit: —.
 - T17 (S17) — Add approved bilingual prices and revenue averages; polish public copy. Route: inline. Status: complete — four pages updated; tests and local previews passed. No remote deploy. Commit: —.
 - T18 (S18) — Brighten Zen-Sual hero, resolve video visibility, and replace unrelated scenario photos. Route: inline. Status: complete — hero visibly brighter; original embed loads in the local page and same-video YouTube link remains available; three localized concept illustrations/captions replace mismatched hotel photos. 41/41 tests pass; Docker preview HTTP 200. No remote changes. Commit: —.
-- T19 (S19) — Group each bilingual page under its hotel and preserve public routes. Route: inline. Status: partial — local Docker passes; GitHub push needs credential/session authorization. Commit: `f67c168`.
+- T19 (S19) — Group each bilingual page under its hotel and preserve public routes. Route: inline. Status: complete — 42/42 tests; Docker routes pass; branch pushed and verified. Commits: `f67c168`, `1613d87`.
 
 ## Log
 
+### L37 — Authorized and completed GitHub branch backup
+User: “Autorizado. Sin llegar a afectar los otros trabajos que allí tengo en esa rama”. Pushed only `codex/teasers-hotel-folders-20261211` to `jotaochoa07/real-estate`; remote head verified. No changes to other branches, Coolify or DNS.
+
 ### L36 — Local folder backup prepared and verified
-Separated the four ES/EN page sources into `site/amarte/` and `site/zensual/`; shared assets and public URLs remain stable. Node 42/42; Docker build and HTTP routes 200/301/404 verified. Commit: `f67c168` on `codex/teasers-hotel-folders-20261211`. GitHub push awaits credential/session authorization.
+ES/EN pages grouped by hotel; assets/routes stable. Node 42/42; Docker 200/301/404; remote branch verified.
 
 ### L34 — Save the latest hotel pages to GitHub in separate folders (verbatim user request)
 “Queda un 26% de créditos. Alcanzará para hacer el despliegue en Coolify? Primero deja las versiones guardadas en github. [https://github.com/jotaochoa07/real-estate](https://github.com/jotaochoa07/real-estate) Separadas cada una en su propia carpeta.”
