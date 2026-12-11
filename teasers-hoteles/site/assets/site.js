@@ -15,6 +15,7 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
   const showError = () => {
     const status = statusOf();
     if (!status) return;
+    status.classList.remove('is-success');
     status.classList.add('is-error');
     status.textContent = form.dataset.error || 'No pudimos registrar tu solicitud. Usa el WhatsApp de esta página para continuar.';
   };
@@ -23,6 +24,7 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     const status = statusOf();
     if (!status) return;
     status.classList.remove('is-error');
+    status.classList.add('is-success');
     status.textContent = form.dataset.confirmation ?? 'Formulario validado. Escríbenos por WhatsApp para compartir tu perfil de inversión.';
 
     const nameField = form.elements.namedItem('name');
@@ -36,7 +38,7 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
         : `Hola, soy ${name}. Acabo de solicitar el dossier de ${propertyName}.`;
       const whatsapp = document.createElement('a');
       whatsapp.href = `${whatsappBase}?text=${encodeURIComponent(text)}`;
-      whatsapp.className = 'text-link';
+      whatsapp.className = 'form-result-link';
       whatsapp.target = '_blank';
       whatsapp.rel = 'noopener noreferrer';
       whatsapp.textContent = form.dataset.whatsappLabel || (locale === 'en' ? 'Message on WhatsApp' : 'Escribir por WhatsApp');
@@ -48,7 +50,7 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     if (!pdf) return;
     const link = document.createElement('a');
     link.href = pdf;
-    link.className = 'text-link';
+    link.className = 'form-result-link';
     link.setAttribute('data-dossier-download', '');
     link.textContent = form.dataset.dossierLabel || 'Download dossier';
     status.append(document.createTextNode(' '));
@@ -62,7 +64,7 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     button.disabled = true;
     const status = statusOf();
     if (status) {
-      status.classList.remove('is-error');
+      status.classList.remove('is-error', 'is-success');
       status.textContent = form.dataset.sending || 'Enviando solicitud...';
     }
 

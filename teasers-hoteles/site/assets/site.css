@@ -404,3 +404,10 @@ body.hotel-zensual .hero__veil{background:linear-gradient(90deg,rgba(12,18,14,.5
 .lead-form .form-status.is-error,
 body.hotel-amarte .lead-form .form-status.is-error{color:#8C3A32}
 .lead-form .button:disabled{opacity:.6;cursor:wait}
+.dossier-intro .dossier-download{margin-top:1.15rem}
+.lead-form .form-status.is-success,
+body.hotel-amarte .lead-form .form-status.is-success{display:block;margin-top:1rem;color:#292822;font-size:.95rem;line-height:1.5}
+.lead-form .form-status.is-success a.form-result-link,
+body.hotel-amarte .lead-form .form-status.is-success a.form-result-link{display:inline-block;margin:.55rem .9rem 0 0;color:#9C523C;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
+.lead-form .form-privacy a.text-link,
+body.hotel-amarte .lead-form .form-privacy a.text-link{color:#9C523C;text-decoration:underline;text-underline-offset:.15em}
