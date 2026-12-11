@@ -132,12 +132,12 @@ Checks: inspect git diff/status for scope isolation; run relevant source tests a
 - T16 (S2, S15) — Review both hotel pages on mobile and correct responsive media issues. Route: inline. Status: complete — videos and images checked at phone widths without horizontal overflow; requested screenshot set remains open. Commit: —.
 - T17 (S17) — Add approved bilingual prices and revenue averages; polish public copy. Route: inline. Status: complete — four pages updated; tests and local previews passed. No remote deploy. Commit: —.
 - T18 (S18) — Brighten Zen-Sual hero, resolve video visibility, and replace unrelated scenario photos. Route: inline. Status: complete — hero visibly brighter; original embed loads in the local page and same-video YouTube link remains available; three localized concept illustrations/captions replace mismatched hotel photos. 41/41 tests pass; Docker preview HTTP 200. No remote changes. Commit: —.
-- T19 (S19) — Separate Amarte and Zen-Sual bilingual page files into individual folders with stable public routes. Route: inline. Status: partial — page folders and local Docker routes verified; GitHub push awaits explicit credential/session authorization. Commit: —.
+- T19 (S19) — Group each bilingual page under its hotel and preserve public routes. Route: inline. Status: partial — local Docker passes; GitHub push needs credential/session authorization. Commit: `f67c168`.
 
 ## Log
 
-### L35 — Keep shared asset paths stable while separating the pages
-Separate page files only; retain shared asset paths.
+### L36 — Local folder backup prepared and verified
+Separated the four ES/EN page sources into `site/amarte/` and `site/zensual/`; shared assets and public URLs remain stable. Node 42/42; Docker build and HTTP routes 200/301/404 verified. Commit: `f67c168` on `codex/teasers-hotel-folders-20261211`. GitHub push awaits credential/session authorization.
 
 ### L34 — Save the latest hotel pages to GitHub in separate folders (verbatim user request)
 “Queda un 26% de créditos. Alcanzará para hacer el despliegue en Coolify? Primero deja las versiones guardadas en github. [https://github.com/jotaochoa07/real-estate](https://github.com/jotaochoa07/real-estate) Separadas cada una en su propia carpeta.”
