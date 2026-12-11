@@ -131,7 +131,12 @@ for (const page of pages) {
     assert.match(html, /Smart Hunter Invest/);
     assert.match(html, page.language === 'es' ? /Ley 1581 de 2012/ : /Law 1581 of 2012/);
     assert.match(html, /href="\/privacidad"/);
-    assert.match(html, /src="\/assets\/site\.js\?v=lead-capture-1"/);
+    assert.match(html, /src="\/assets\/site\.js\?v=lead-capture-2"/);
+    const pdfName = page.hotel === 'amarte' ? 'dossier-amarte.pdf' : 'dossier-zensual.pdf';
+    const downloadLabel = page.language === 'es' ? 'Descargar dossier (PDF)' : 'Download dossier (PDF)';
+    assert.equal((html.match(new RegExp(`href="/assets/dossiers/${pdfName}"`, 'g')) ?? []).length, 2, 'hero and dossier section each link the PDF');
+    assert.ok(html.includes(downloadLabel), `missing direct download label: ${downloadLabel}`);
+    assert.match(html, /class="button dossier-download"/);
     assert.match(html, /COP\s*\$?\s*15[.,]000M|COP\s*\$?\s*12[.,]000M/i, 'approved approximate COP price must be present');
 
     const schema = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
@@ -170,12 +175,16 @@ test('form posts leads to the API and each initial page payload stays under 1.5 
   assert.match(script, /preventDefault\(\)/);
   assert.equal((script.match(/\bfetch\s*\(/g) ?? []).length, 1);
   assert.match(script, /fetch\(\s*'\/api\/leads'/);
+  assert.match(script, /form-result-link/);
+  assert.match(script, /classList\.add\('is-success'\)/);
+  assert.doesNotMatch(script, /className = 'text-link'/);
   assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|localStorage|sessionStorage|SUPABASE|service_role/i);
   assert.equal((script.match(/showSuccess\(\)/g) ?? []).length, 1);
   assert.ok(script.indexOf('showSuccess()') > script.indexOf('if (!response.ok)'));
   assert.equal((script.match(/data-dossier-download/g) ?? []).length, 1);
   assert.match(styles, /\.lead-form \.hp-field\{/);
   assert.match(styles, /\.lead-form \.form-status\.is-error/);
+  assert.match(styles, /body\.hotel-amarte \.lead-form \.form-status\.is-success a\.form-result-link\{[^}]*color:#9C523C/);
   assert.match(styles, /\.hero__image-label\{top:5\.5rem;right:var\(--gutter\);bottom:auto;/, 'mobile image placeholder label must avoid overlapping the calls to action');
 
   for (const page of pages) {
@@ -193,8 +202,8 @@ test('Caliza & Terracota visual system is scoped to both Amarte pages only', asy
 
   assert.match(amarteEs, /<body class="hotel-amarte">/);
   assert.match(amarteEn, /<body class="hotel-amarte">/);
-  assert.match(amarteEs, /href="\/assets\/site\.css\?v=caliza-terracota-6"/);
-  assert.match(amarteEn, /href="\/assets\/site\.css\?v=caliza-terracota-6"/);
+  assert.match(amarteEs, /href="\/assets\/site\.css\?v=caliza-terracota-7"/);
+  assert.match(amarteEn, /href="\/assets\/site\.css\?v=caliza-terracota-7"/);
   assert.doesNotMatch(zenEs, /hotel-amarte/);
   assert.doesNotMatch(zenEn, /hotel-amarte/);
   for (const color of ['#FAFAF8', '#FFF', '#292822', '#A85F45', '#BEB5A6', '#777168']) {
