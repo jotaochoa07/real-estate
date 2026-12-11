@@ -10,6 +10,7 @@ import {
   TEASER_PUBLIC_ORIGIN,
   legacyRedirects,
   rewriteTeaserHtml,
+  teaserDossiers,
   teaserPages,
 } from '../teasers-hoteles/routes.ts';
 
@@ -86,6 +87,14 @@ test('publish copies assets unchanged and rewrites every teaser page', async () 
     assert.doesNotMatch(rewritten, /<form\b[^>]*\b(?:action|method)\s*=/i);
     assert.doesNotMatch(rewritten, /gohighlevel|leadconnector|forms\.gle/i);
     assert.match(rewritten, new RegExp(`href="${TEASER_PUBLIC_ORIGIN}${page.publicPath}"`));
+    const dossier = teaserDossiers.find((item) => (item.pageIds as readonly string[]).includes(page.id));
+    assert.ok(dossier, page.id);
+    assert.match(rewritten, new RegExp(`data-dossier-pdf="${dossier.path}"`));
+    assert.match(rewritten, /href="#dossier"/);
+    const sourcePdf = await stat(path.join(repoRoot, 'teasers-hoteles/site', dossier.path.replace('/teasers/', '')));
+    const publishedPdf = await stat(path.join(publicTeasersDir, dossier.path.replace('/teasers/', '')));
+    assert.equal(publishedPdf.size, sourcePdf.size);
+    assert.ok(sourcePdf.size > 1_000_000, dossier.path);
   }
   assert.match(generated, /href=\\"\/teaser-amarte\\"/);
   assert.match(generated, /href=\\"\/teaser-zensual\\"/);
@@ -105,6 +114,12 @@ test('teaser routes stay outside the Ricaurte layout and stylesheet', async () =
   assert.doesNotMatch(globals, /hotel-amarte|teasers\/assets/);
   assert.match(home, /redirect\('\/casa-ricaurte-1'\)/);
   assert.match(nextConfig, /TEASER_ASSET_CACHE_CONTROL/);
+  assert.match(nextConfig, /teaserDossiers/);
+  assert.match(nextConfig, /Content-Disposition/);
+  assert.deepEqual(teaserDossiers.map((dossier) => dossier.filename), [
+    'Hotel-Amarte-Investment-Prospectus.pdf',
+    'Hotel-Zen-Sual-Investment-Prospectus.pdf',
+  ]);
   assert.equal(TEASER_ASSET_CACHE_CONTROL, 'public, max-age=31536000, immutable');
   assert.doesNotMatch(nextConfig, /basePath/);
 

@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { legacyRedirects, TEASER_ASSET_CACHE_CONTROL } from './teasers-hoteles/routes.ts';
+import { legacyRedirects, TEASER_ASSET_CACHE_CONTROL, teaserDossiers } from './teasers-hoteles/routes.ts';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: TEASER_ASSET_CACHE_CONTROL },
         ],
       },
+      ...teaserDossiers.map((dossier) => ({
+        source: dossier.path,
+        headers: [
+          { key: 'Content-Type', value: 'application/pdf' },
+          { key: 'Content-Disposition', value: `attachment; filename="${dossier.filename}"` },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+        ],
+      })),
     ];
   },
 };

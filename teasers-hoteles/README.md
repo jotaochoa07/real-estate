@@ -27,6 +27,8 @@ The pages use optimized derivatives of the hotel photos and videos supplied for 
 | Spanish | `/teaser-amarte` | `/teaser-zensual` |
 | English | `/teaser-amarte/en` | `/teaser-zensual/en` |
 
+The same investment prospectus is used for both languages of a hotel: `/teasers/assets/dossiers/dossier-amarte.pdf` and `/teasers/assets/dossiers/dossier-zensual.pdf`. The dossier buttons still open the form. After the form validates, the page offers that PDF.
+
 `/teaser-amarte-esp` still returns 301 to `/teaser-amarte-suite-931286`, matching the original nginx rule. That old canonical, and the other previous public paths, then 301 to the routes above. `/teaser-zen` and `/teaser-zen/en` 301 to the Zen-Sual canonical routes. Unknown paths under `/teaser-amarte/` and `/teaser-zensual/` return `site/404.html`. Any other missing path keeps the Next.js app 404.
 
 `nginx.conf` and `Dockerfile` record the original static server. The production image is the repository root `Dockerfile`.

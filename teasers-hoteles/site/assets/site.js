@@ -11,6 +11,15 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     if (!form.reportValidity()) return;
     const status = form.querySelector('[data-form-status]');
     if (status) status.textContent = form.dataset.confirmation ?? 'Formulario validado. Escríbenos por WhatsApp para compartir tu perfil de inversión.';
+    const pdf = form.dataset.dossierPdf;
+    if (!pdf || !status) return;
+    const link = document.createElement('a');
+    link.href = pdf;
+    link.className = 'text-link';
+    link.setAttribute('data-dossier-download', '');
+    link.textContent = form.dataset.dossierLabel || 'Download dossier';
+    status.append(document.createTextNode(' '));
+    status.append(link);
   };
 
   form.querySelector('[data-form-submit]')?.addEventListener('click', showValidatedState);

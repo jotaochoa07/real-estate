@@ -15,6 +15,19 @@ const TEASER_SOURCE_ORIGIN = 'https://invest.smarthunter.co';
 export const TEASER_ASSET_CACHE_CONTROL = 'public, max-age=31536000, immutable';
 export const TEASER_ASSET_PREFIX = '/teasers/assets/';
 
+export const teaserDossiers = [
+  {
+    path: '/teasers/assets/dossiers/dossier-amarte.pdf',
+    filename: 'Hotel-Amarte-Investment-Prospectus.pdf',
+    pageIds: ['amarteEs', 'amarteEn'],
+  },
+  {
+    path: '/teasers/assets/dossiers/dossier-zensual.pdf',
+    filename: 'Hotel-Zen-Sual-Investment-Prospectus.pdf',
+    pageIds: ['zenEs', 'zenEn'],
+  },
+] as const;
+
 export const teaserPages = [
   {
     id: 'amarteEs',
