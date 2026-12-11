@@ -8,7 +8,7 @@
     "build": "node --experimental-strip-types teasers-hoteles/publish.ts && next build --webpack",
     "start": "node --experimental-strip-types teasers-hoteles/publish.ts && next start --hostname 0.0.0.0 --port 3000",
     "typecheck": "node --experimental-strip-types teasers-hoteles/publish.ts && tsc --noEmit",
-    "test": "node --experimental-strip-types --test test/properties.test.ts test/hotel-teasers.test.ts teasers-hoteles/test/site.test.mjs"
+    "test": "node --experimental-strip-types --test test/properties.test.ts test/hotel-teasers.test.ts test/leads.test.ts teasers-hoteles/test/site.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
